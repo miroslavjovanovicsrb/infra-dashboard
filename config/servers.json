@@ -1,0 +1,81 @@
+{
+  "pollIntervalSec": 30,
+  "historyPoints": 240,
+  "ignoreFailedUnits": [
+    "systemd-networkd-wait-online.service"
+  ],
+  "servers": [
+    {
+      "id": "acemagic",
+      "name": "ACEMAGIC",
+      "role": "Hauptserver — 3 Sandboxes + LLM (Ollama)",
+      "location": "Hauptserver · 24/7",
+      "hardware": "AMD Ryzen Embedded R2544 · 19 GB RAM · M.2 SSD 512 GB",
+      "host": "100.64.0.10",
+      "lanIp": "192.168.1.120",
+      "ssh": { "user": "serveradmin", "keyPath": "~/.ssh/id_ed25519" },
+      "servicePatterns": ["^talos", "^demo-", "^ah-", "ollama", "^docker"],
+      "showUnits": "ah-*.service demo-*.service talos*.service",
+      "ports": [
+        { "port": 8080, "label": "TALOS Dashboard + API (Original)" },
+        { "port": 8090, "label": "TALOS Demo" },
+        { "port": 8001, "label": "ARGOS Upload (Original)" },
+        { "port": 8002, "label": "ARGOS Upload (Demo)" },
+        { "port": 11434, "label": "Ollama LLM" }
+      ],
+      "folders": [
+        { "path": "/home/serveradmin", "label": "Sandbox ORIGINAL (TALOS-System)" },
+        { "path": "/home/samshare", "label": "Samba-Shares (Fahrzeuge, Fotos, Vorlagen)" },
+        { "path": "/home/demo", "label": "Sandbox DEMO (Muster Automobile)" },
+        { "path": "/home/jovanovic", "label": "Sandbox JOVANOVIC (Backups, Referenz)" }
+      ],
+      "extras": {
+        "demoInbox": "/home/demo/Inbox",
+        "fahrzeugeJson": "/home/demo/talos-demo/webhost/data/fahrzeuge.json",
+        "ollama": true,
+        "webBackups": true
+      }
+    },
+    {
+      "id": "homeserver",
+      "name": "Homeserver",
+      "role": "Home Assistant / Smart Home",
+      "location": "Homeserver · 24/7",
+      "hardware": "Intel Core i5-2557M · 9,1 GB RAM · Netac SSD 512 GB",
+      "host": "100.64.0.20",
+      "lanIp": null,
+      "ssh": { "user": "jovanovic", "passwordFromSecrets": "homeserverPassword" },
+      "servicePatterns": ["^ha-", "homeassistant", "^docker", "^tailscale"],
+      "showUnits": "ha-auto-update.service docker.service tailscaled.service",
+      "ports": [
+        { "port": 8123, "label": "Home Assistant" }
+      ],
+      "folders": [
+        { "path": "/home/jovanovic/homeassistant", "label": "Home Assistant (Config + Backups)" },
+        { "path": "/home/jovanovic", "label": "Home jovanovic (gesamt)" }
+      ],
+      "extras": {
+        "haVersionFile": "/home/jovanovic/homeassistant/config/.HA_VERSION",
+        "haUpdateLog": "/home/jovanovic/ha-update.log",
+        "haBackups": "/home/jovanovic/homeassistant/config/backups"
+      }
+    }
+  ],
+  "webChecks": [
+    "https://jovanovic-systems.de/",
+    "https://jovanovic-systems.de/hermes/",
+    "https://jovanovic-systems.de/impressum.html",
+    "https://jovanovic-systems.de/datenschutz.html",
+    "https://jovanovic-systems.de/sitemap.xml"
+  ],
+  "certCheckHost": "jovanovic-systems.de",
+  "hass": {
+    "url": "http://100.64.0.20:8123",
+    "domains": ["sensor", "binary_sensor", "climate", "weather", "person"],
+    "exclude": [
+      "^sensor\\.sun_",
+      "_next_setpoint_time$",
+      "betriebszeit|verbindungsverfugbarkeit|externe_ipv6|maximaler_|link_|wetter_code|niederschlagsart|taupunkt|uv_index|windrichtung|windboengeschwindigkeit|regenintensitat|schneeintensitat|gesamtflache_gereinigt|gesamtdauer|insgesamt|lebensdauer"
+    ]
+  }
+}

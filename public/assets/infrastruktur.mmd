@@ -1,0 +1,77 @@
+flowchart TB
+    subgraph NETZ["🌐 Netzwerk"]
+        LAN["Lokal LAN<br/>192.168.1.0/24"]
+        TS["Tailscale VPN<br/>Mesh-Netz"]
+        INET["Internet"]
+    end
+
+    subgraph ACE["🖥 ACEMAGIC Mini-PC — Hauptserver"]
+        direction TB
+        subgraph AH["Sandbox: ORIGINAL — Automobilhändler (Kunde)"]
+            TALOS["TALOS Dashboard + API<br/>Port 8080"]
+            UP1["ARGOS Upload-Empfänger<br/>Port 8001"]
+            SKRIPTE["18 systemd-Dienste<br/>OCR · Collage · Video · Rechnungen<br/>Social · Webhost-Sync · Zustandsbericht"]
+        end
+        subgraph DEMOSBX["Sandbox: DEMO — Muster Automobile"]
+            TDEMO["TALOS Demo<br/>Port 8090 · Login demo/muster"]
+            UP2["ARGOS Demo Upload<br/>Port 8002"]
+            KETTE["Demo-Kette<br/>Inbox → Fahrzeug → Dashboard"]
+        end
+        subgraph JOV["Sandbox: JOVANOVIC — Backups & Referenz"]
+            BACKUP1["homepage-dist-backup<br/>homepage-src-backup<br/>hermes-website"]
+            REF["STACK_REFERENZPROJEKT.md<br/>ZUGANGSDATEN_ALL_INKL.txt"]
+        end
+        subgraph INFRA["Infrastruktur"]
+            OLLAMA["Ollama LLM (Docker)<br/>Port 11434<br/>lokal + Tailscale"]
+        end
+        SAM["/home/samshare<br/>Samba-Shares"]
+    end
+
+    subgraph HOME["🏠 HOMESERVER — Homeserver"]
+        direction TB
+        HA["Home Assistant 2026.11.3<br/>Docker · Port 8123"]
+        AUTOU["Auto-Update-Timer<br/>täglich 02:00 Europe/Berlin<br/>Dienst ha-auto-update"]
+        HAINT["Integrationen:<br/>sonoff · remeha_home · tuya · ecovacs<br/>fritz · openweathermap<br/>waste_collection_schedule"]
+    end
+
+    subgraph WEB["🌍 ALL-INKL Webhosting (extern)"]
+        SITE["jovanovic-systems.de<br/>/ · /hermes/ · /impressum.html<br/>/datenschutz.html · sitemap.xml"]
+        FTP["FTP-Zugang (Deploy)<br/>Docroot: jovanovic-systems.de/"]
+    end
+
+    subgraph CLIENT["💻 Arbeitsplatz"]
+        WS["Projekte<br/>+ Voll-Backup ACEMAGIC<br/>(Backup_ACEMAGIK_20261101, MD5-verifiziert)"]
+    end
+
+    TS <-->|"SSH · HTTPS · API"| ACE
+    TS <-->|"SSH · HA-API"| HOME
+    ACE -->|"FTPS Deploy (Script 9)"| WEB
+    HOME -->|"FTPS (manuell)"| WEB
+    CLIENT -->|"SSH (Schlüssel)"| ACE
+    CLIENT -->|"SSH (Passwort)"| HOME
+    AH --> SAM
+    OLLAMA --> SKRIPTE
+    KETTE --> TDEMO
+    UP2 --> KETTE
+
+    classDef net fill:#1f3a5f,stroke:#58a6ff,color:#dbe9ff,stroke-width:1.5px;
+    classDef ace fill:#123524,stroke:#3fb950,color:#d6f5dd,stroke-width:1.5px;
+    classDef home fill:#3d2e12,stroke:#d29922,color:#f5e9c8,stroke-width:1.5px;
+    classDef web fill:#2d1f4d,stroke:#bc8cff,color:#e8ddff,stroke-width:1.5px;
+    classDef client fill:#1c2733,stroke:#79c0ff,color:#d6e8ff,stroke-width:1.5px;
+
+    class LAN,TS,INET net;
+    class TALOS,UP1,SKRIPTE,TDEMO,UP2,KETTE,BACKUP1,REF,OLLAMA,SAM ace;
+    class HA,AUTOU,HAINT home;
+    class SITE,FTP web;
+    class WS client;
+
+    style NETZ fill:#0f141b,stroke:#3d4b5c,color:#dbe9ff
+    style ACE fill:#0b1a12,stroke:#2ea043,color:#d6f5dd
+    style AH fill:#0f2419,stroke:#256d39
+    style DEMOSBX fill:#0f2419,stroke:#256d39
+    style JOV fill:#0f2419,stroke:#256d39
+    style INFRA fill:#0f2419,stroke:#256d39
+    style HOME fill:#1d1609,stroke:#9e7a1f
+    style WEB fill:#171029,stroke:#7a5bbf
+    style CLIENT fill:#121a22,stroke:#4a6d8c

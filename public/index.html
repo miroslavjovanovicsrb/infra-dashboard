@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infrastruktur-Dashboard — Jovanovic Systems</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <h1>Infrastruktur-Dashboard</h1>
+      <span class="subtitle">Jovanovic Systems · ACEMAGIC &amp; Homeserver</span>
+    </div>
+    <div class="topbar-right">
+      <span id="last-update" class="muted">warte auf Daten …</span>
+      <span id="poll-info" class="muted"></span>
+      <button id="refresh-btn" title="Jetzt aktualisieren">⟳ Aktualisieren</button>
+    </div>
+  </header>
+
+  <section id="alerts" class="alerts hidden"></section>
+
+  <main>
+    <section id="servers" class="server-grid"></section>
+
+    <div class="cols">
+      <section class="panel">
+        <h2>Tailscale-Netz</h2>
+        <div id="tailscale"></div>
+      </section>
+      <section class="panel">
+        <h2>Backup-Ampel</h2>
+        <div id="backups"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Smart Home <span class="muted small">(Home Assistant)</span></h2>
+      <div id="hass"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Langzeit-Verlauf &amp; Verfügbarkeit <span class="muted small">(blau = CPU, grün = RAM)</span></h2>
+      <div id="longterm"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Webhosting — jovanovic-systems.de <span class="muted small">(ALL-INKL, extern)</span></h2>
+      <div id="webchecks" class="webchecks"></div>
+      <div id="cert" class="cert muted"></div>
+    </section>
+
+    <section class="panel" id="topology-panel">
+      <h2>Netzwerk-Topologie
+        <button class="zoom-btn" id="topo-full" title="Vollbild umschalten" style="width:auto;padding:0 10px;font-size:12px">⛶ Vollbild</button>
+      </h2>
+      <div class="zoom-toolbar">
+        <button class="zoom-btn" id="zoom-out" title="Rauszoomen">−</button>
+        <span id="zoom-level">100 %</span>
+        <button class="zoom-btn" id="zoom-in" title="Reinzoomen">+</button>
+        <button class="zoom-btn" id="zoom-reset" title="Ansicht zurücksetzen">1:1</button>
+        <span class="muted small">Maus ziehen = verschieben · Rad = zoomen</span>
+      </div>
+      <div class="zoom-viewport" id="zoom-viewport">
+        <div class="zoom-content" id="zoom-content">
+          <pre class="mermaid" id="topology">Lade Diagramm …</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted">
+    Daten per SSH (Tailscale) · Ports vom Dashboard-Rechner geprüft · Ordnergrößen alle 10 min
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

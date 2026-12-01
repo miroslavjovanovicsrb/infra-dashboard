@@ -1,0 +1,13 @@
+# Abhängigkeiten
+node_modules/
+
+# Secrets — NIEMALS einchecken
+config/secrets.local.json
+
+# Laufzeitdaten (Verlauf, Uptime)
+data/*.json
+
+# Logs & Betriebssystem
+*.log
+.DS_Store
+Thumbs.db
